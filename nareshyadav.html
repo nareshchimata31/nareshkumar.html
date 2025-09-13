@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adaptive Learning Platform</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+            color: #333;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1000px;
+            padding: 20px;
+            margin-top: 20px;
+            background-color: #ffffff;
+            border-radius: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            text-align: center;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e2e8f0;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 2.5em;
+            margin-bottom: 5px;
+        }
+
+        .section {
+            background-color: #fafafa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        h2 {
+            color: #34495e;
+            border-bottom: 1px solid #dcdcdc;
+            padding-bottom: 10px;
+            margin-top: 0;
+            font-size: 1.8em;
+        }
+
+        .upload-section form {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .upload-section input[type="file"] {
+            border: 1px solid #ccc;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .upload-section button {
+            padding: 12px 20px;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+
+        .upload-section button:hover {
+            background-color: #2980b9;
+        }
+
+        .assessment-section .question-list {
+            list-style-type: none;
+            padding: 0;
+        }
+
+        .assessment-section .question-item {
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border-left: 4px solid #3498db;
+        }
+
+        .analytics-section .progress-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .analytics-section .progress-bar-container {
+            width: 70%;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .analytics-section .progress-bar {
+            height: 15px;
+            background-color: #2ecc71;
+            width: 0; /* This will be updated by JavaScript */
+            transition: width 0.5s ease-in-out;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            padding: 15px;
+            font-size: 0.9em;
+            color: #7f8c8d;
+            border-top: 1px solid #e2e8f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Adaptive Learning Platform</h1>
+            <p>Your personalized study system with AI-driven recommendations.</p>
+        </header>
+
+        <div class="section upload-section">
+            <h2>Upload Study Material</h2>
+            <p>Upload a document (PDF, DOCX, TXT) to get started.</p>
+            <form id="uploadForm">
+                <input type="file" id="studyFile" accept=".pdf,.docx,.txt" required>
+                <button type="submit">Process Document</button>
+            </form>
+            <div id="uploadStatus"></div>
+        </div>
+
+        <div class="section assessment-section">
+            <h2>Generated Assessments</h2>
+            <p>Based on your document, here are some practice questions.</p>
+            <ul id="questionList" class="question-list">
+                <li class="question-item">
+                    <p><b>Question 1:</b> What is the main purpose of an adaptive learning platform?</p>
+                </li>
+                <li class="question-item">
+                    <p><b>Question 2:</b> How do AI algorithms personalize the learning experience?</p>
+                </li>
+            </ul>
+        </div>
+
+        <div class="section analytics-section">
+            <h2>Progress Analytics</h2>
+            <p>Track your performance and view study recommendations.</p>
+            <div class="progress-item">
+                <span>Quiz Score:</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 85%;"></div>
+                </div>
+                <span>85%</span>
+            </div>
+            <div class="progress-item">
+                <span>Completion Rate:</span>
+                <div class="progress-bar-container">
+                    <div class="progress-bar" style="width: 60%;"></div>
+                </div>
+                <span>60%</span>
+            </div>
+        </div>
+
+        <div class="section recommendations-section">
+            <h2>AI Study Recommendations</h2>
+            <p id="recommendationText">Based on your recent performance, we recommend reviewing the section on "Document Processing."</p>
+        </div>
+
+        <footer>
+            <p>&copy; 2023 Adaptive Learning Platform</p>
+        </footer>
+    </div>
+</body>
+</html>

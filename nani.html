@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Code Learning Assistant</title>
+  <style>
+    body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: #f6f8fb; }
+    header { background: #06287c; color: #fff; padding: 20px 0; text-align: center; font-size: 2em; font-weight: bold;}
+    .container { max-width: 900px; margin: 30px auto; background: #fff; border-radius: 12px; box-shadow: 0 2px 12px #eaeaea; padding: 30px; }
+    .editor-area { display: flex; flex-wrap: wrap; gap: 30px; }
+    .section { flex: 1 1 320px; min-width: 320px; }
+    .section h3 { margin-bottom: 8px; }
+    textarea { width: 100%; height: 230px; border-radius: 6px; border: 1px solid #b9c2d5; font-size: 1em; padding: 12px; background: #f9fafc; }
+    .output, .error, .debug { min-height: 45px; border-radius: 6px; padding: 12px; margin-bottom: 16px; font-size: 1em; }
+    .output { background: #e9f7ef; color: #166534; }
+    .error { background: #ffeaea; color: #b22222; }
+    .debug { background: #fff3cd; color: #856404; }
+    button { background: #06287c; color: #fff; border: none; border-radius: 6px; padding: 10px 22px; margin-top: 12px; cursor: pointer; font-size: 1em; }
+    button:hover { background: #044389; }
+    .exercise-area { margin-top: 34px; background: #f7f9fa; border-radius: 8px; padding: 22px;}
+    .exercise-title { font-size: 1.1em; font-weight: 600; margin-bottom: 8px;}
+    .exercise-desc { color: #444; margin-bottom: 10px;}
+    @media (max-width: 900px) { .editor-area { flex-direction: column; gap: 14px; } }
+  </style>
+</head>
+<body>
+  <header>Code Learning Assistant</header>
+  <div class="container">
+    <div class="editor-area">
+      <div class="section">
+        <h3>Write Code</h3>
+        <textarea id="codeInput">// Write a function to add two numbers\nfunction add(a, b) {\n  return a + b;\n}</textarea>
+        <button onclick="runCode()">Run & Analyze</button>
+      </div>
+      <div class="section">
+        <h3>Output</h3>
+        <div class="output" id="codeOutput"></div>
+        <h3>Errors Detected</h3>
+        <div class="error" id="errorOutput"></div>
+        <h3>Debug Suggestions</h3>
+        <div class="debug" id="debugOutput"></div>
+      </div>
+    </div>
+    <div class="exercise-area">
+      <div class="exercise-title">Exercise Generator</div>
+      <div class="exercise-desc" id="exerciseBox">Write a function to check if a number is even or odd.</div>
+      <button onclick="generateExercise()">New Exercise</button>
+      <button onclick="showTutorial()">Show Tutorial</button>
+      <div class="debug" id="tutorialOutput"></div>
+    </div>
+  </div>
+  <script>
+    function runCode() {
+      const code = document.getElementById("codeInput").value;
+      let output = "", errorMsg = "", debugMsg = "";
+      try {
+        output = eval(code + "; if(typeof add === 'function'){ codeOutput.innerHTML = add(2,3); }");
+        errorMsg = "";
+        debugMsg = "No syntax errors. Try testing edge cases or invalid input.";
+      } catch(e) {
+        errorMsg = e.message;
+        debugMsg = suggestDebug(e.message);
+      }
+      document.getElementById("codeOutput").innerHTML = output || "";
+      document.getElementById("errorOutput").innerHTML = errorMsg;
+      document.getElementById("debugOutput").innerHTML = debugMsg;
+    }
+    function suggestDebug(errorMsg) {
+      if(errorMsg.includes("Unexpected token")) return "Check for missing or extra symbols (e.g., parentheses, brackets).";
+      if(errorMsg.includes("not defined")) return "Ensure all variables/functions are properly declared and spelled correctly.";
+      if(errorMsg.includes("Unexpected end")) return "A block or expression may be unfinished. Check your brackets.";
+      return "Review your code for logic and syntax errors.";
+    }
+    const exercises = [
+      "Write a function to check if a number is even or odd.",
+      "Write a function that returns the factorial of a number.",
+      "Create a function to reverse a string.",
+      "Write a program to find the largest element in an array.",
+      "Implement a function to sum all numbers in an array."
+    ];
+    function generateExercise() {
+      const idx = Math.floor(Math.random() * exercises.length);
+      document.getElementById("exerciseBox").innerHTML = exercises[idx];
+    }
+    function showTutorial() {
+      document.getElementById("tutorialOutput").innerHTML =
+        "Interactive Tutorial:<br>- Read the exercise carefully.<br>- Write your solution in the code box.<br>- Click 'Run & Analyze' to see output and error hints.<br>- Review debugging suggestions for improvements.<br>- Try the next exercise for practice!";
+    }
+  </script>
+</body>
+</html>
